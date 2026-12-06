@@ -1,15 +1,15 @@
 # Raily — Indian Railways Live Tracker, Rail Path & Booking
 
-Soft minimal, space-oriented Indian Railways iOS web prototype combining a quiet monochrome hierarchy (`#F7F7F9` / `#FFFFFF` / `#141518` with a single muted sage `#1E8E5A` live accent), gliding Vande Bharat journey motion, live India rail corridor map, and interactive parallax scenic window-seat preview.
+Detailed minimal, cartographic Indian Railways iOS web prototype combining a calm monochrome design system (`#F7F7F9` / `#FFFFFF` / `#141518` with a single muted sage `#1E8E5A` live accent) with rich topographic maps, live telemetry, interactive coach-composition mapping, and gliding Vande Bharat scenic journeys.
 
-- **Figma v2 (Soft Minimal Copy):** https://www.figma.com/design/arpHdDAa2YJwejqLYPLbEL/Untitled?node-id=1016-120
-- **Figma v1 (Original Flighty Dense):** https://www.figma.com/design/arpHdDAa2YJwejqLYPLbEL/Untitled?node-id=1007-37
+- **Figma v3 (Detailed Minimal):** https://www.figma.com/design/arpHdDAa2YJwejqLYPLbEL/Untitled?node-id=1019-120
+- **Figma v2 (Soft Minimal):** https://www.figma.com/design/arpHdDAa2YJwejqLYPLbEL/Untitled?node-id=1016-120
+- **Figma v1 (Flighty Dense):** https://www.figma.com/design/arpHdDAa2YJwejqLYPLbEL/Untitled?node-id=1007-37
 - **Stack:** Standalone HTML5 / CSS3 / Vanilla JS
 
-## What Changed in v2
-- **De-cluttered typography:** Removed stacked ALL-CAPS metadata, loud colored badges, and dense sub-lines (~45% less text clutter) in favor of airy horizontal time strips (`16:55 — 15h 40m — 08:35`).
-- **Minimal palette:** Replaced competing blue/purple/amber/orange/red/green accents with a unified monochrome surface system and a single muted sage indicator for live on-time status.
-- **More whitespace:** Increased card padding (`20px`), spacing rhythm (`18–20px`), and simplified reliability/route cards (`81% on time` + 3 live milestones).
+## What's New in v3
+- **Detailed Topographic Rail Map:** Lat/lon graticule, coastal bathymetry, elevation contours, state boundaries, secondary trunk branch lines, solid-vs-dashed corridor progress, clickable junctions (`NDLS`, `MTJ`, `KOTA`, `RTM`, `BRC`, `ST`, `MMCT`), speed/distance HUD, and 3 toggleable map styles (`Topo Slate`, `Midnight Ink`, `Day Paper`).
+- **High-Signal Quiet Telemetry:** 4-column structured strip (`SPEED`, `NEXT STOP`, `COACH`, `PNR`), **interactive visual Coach Position Bar** (`ENG` through `B6` showing exact class & position from engine), 5-stop distance/halt timeline, and destination weather & onboard dining cards.
 
 ## Preview Locally
 

@@ -32,4 +32,4 @@ design-to-code/
 
 | Design | Folder | Latest Version | Stack | Figma Source |
 | :--- | :--- | :--- | :--- | :--- |
-| Raily — Indian Railways Live Tracker & Booking | [`designs/raily-indian-trains`](designs/raily-indian-trains) | `raily-indian-trains/v2` | HTML/CSS/JS | [Figma v2](https://www.figma.com/design/arpHdDAa2YJwejqLYPLbEL/Untitled?node-id=1016-120) |
+| Raily — Indian Railways Live Tracker & Booking | [`designs/raily-indian-trains`](designs/raily-indian-trains) | `raily-indian-trains/v3` | HTML/CSS/JS | [Figma v3](https://www.figma.com/design/arpHdDAa2YJwejqLYPLbEL/Untitled?node-id=1019-120) |

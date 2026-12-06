@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raily v2 — Soft Minimal Indian Railways Experience</title>
+  <title>Raily v3 — Detailed Minimal Indian Railways Experience</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,32 +15,32 @@
     <aside class="studio-rail">
       <div class="brand-badge">
         <span class="brand-dot"></span>
-        <span>RAILY · V2 SOFT MINIMAL</span>
+        <span>RAILY · V3 DETAILED MINIMAL</span>
       </div>
-      <h1>Quiet, space-oriented Indian Railways travel.</h1>
+      <h1>Cartographic precision, quiet monochrome clarity.</h1>
       <p class="studio-desc">
-        Redesigned with calm monochrome surfaces, generous breathing room, a single muted sage live indicator,
-        gliding Vande Bharat motion, and an interactive parallax scenic window-seat preview.
+        Detailed topographic India rail corridors with clickable junction telemetry, interactive coach-composition
+        mapping, 5-stop distance timelines, and gliding Vande Bharat scenic journeys — all in a calm minimal palette.
       </p>
 
       <div class="studio-controls">
         <span class="studio-label">SCREENS</span>
         <div class="quick-nav" id="studioQuickNav">
-          <button class="qnav-btn active" data-screen="journeys">
+          <button class="qnav-btn active" data-screen="map">
             <span class="qnav-num">01</span>
-            <span class="qnav-txt"><strong>My Journeys</strong><small>Quiet Vande Bharat hero &amp; window seat</small></span>
+            <span class="qnav-txt"><strong>Live Corridor Map</strong><small>Topo map, HUD &amp; interactive coach bar</small></span>
           </button>
-          <button class="qnav-btn" data-screen="map">
+          <button class="qnav-btn" data-screen="journeys">
             <span class="qnav-num">02</span>
-            <span class="qnav-txt"><strong>Live Rail Path</strong><small>Muted India map &amp; clean time strip</small></span>
+            <span class="qnav-txt"><strong>My Journeys</strong><small>Vande Bharat hero &amp; window seat</small></span>
           </button>
           <button class="qnav-btn" data-screen="telemetry">
             <span class="qnav-num">03</span>
-            <span class="qnav-txt"><strong>Trip Telemetry</strong><small>81% reliability &amp; 3-stop live route</small></span>
+            <span class="qnav-txt"><strong>Trip Telemetry</strong><small>Reliability, 5-stop km route &amp; weather</small></span>
           </button>
           <button class="qnav-btn" data-screen="book">
             <span class="qnav-num">04</span>
-            <span class="qnav-txt"><strong>Book a Train</strong><small>Spacious monochrome fares &amp; berths</small></span>
+            <span class="qnav-txt"><strong>Book a Train</strong><small>Detailed IRCTC fares &amp; Tatkal</small></span>
           </button>
         </div>
       </div>
@@ -55,11 +55,11 @@
     <main class="device-stage">
       <div class="iphone-frame" id="phoneFrame">
         <!-- Dynamic Island + iOS Status Bar -->
-        <header class="ios-status" id="iosStatusBar">
-          <span class="status-time">9:56</span>
+        <header class="ios-status light" id="iosStatusBar">
+          <span class="status-time">9:41</span>
           <div class="dynamic-island">
             <span class="island-dot"></span>
-            <span class="island-live" id="islandLive">22225 · ON TIME</span>
+            <span class="island-live" id="islandLive">12952 · 118 KM/H</span>
           </div>
           <div class="status-icons" aria-hidden="true">
             <svg width="70" height="13" viewBox="0 0 70 13" fill="none">
@@ -77,9 +77,168 @@
         </header>
 
         <!-- ================================================
-             SCREEN 1: MY JOURNEYS (QUIET SCENIC VANDE BHARAT)
+             SCREEN 1 (DEFAULT): DETAILED CORRIDOR MAP + COACH BAR
              ================================================ -->
-        <section class="app-screen active" id="screen-journeys" data-theme="light">
+        <section class="app-screen active" id="screen-map" data-theme="dark-top">
+          <div class="map-canvas" id="indiaMapCanvas" data-mapstyle="topo">
+            <svg class="india-map-svg" viewBox="0 0 393 432" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mOcean" x1="0" y1="0" x2="260" y2="432" gradientUnits="userSpaceOnUse">
+                  <stop class="ocean-s1" stop-color="#142330"/><stop class="ocean-s2" offset="1" stop-color="#1F3447"/>
+                </linearGradient>
+                <linearGradient id="mLand" x1="150" y1="0" x2="350" y2="432" gradientUnits="userSpaceOnUse">
+                  <stop class="land-s1" stop-color="#414E43"/><stop class="land-s2" offset="0.45" stop-color="#324239"/><stop class="land-s3" offset="1" stop-color="#26362F"/>
+                </linearGradient>
+              </defs>
+              <rect width="393" height="432" fill="url(#mOcean)"/>
+              <!-- Graticule Grid -->
+              <path d="M0 100H393M0 200H393M0 300H393M110 0V432M220 0V432M330 0V432" stroke="currentColor" stroke-opacity="0.05" stroke-width="1"/>
+              <!-- Coastal Bathymetry Contour -->
+              <path d="M72 340C68 308 42 280 28 252C18 228 22 198 44 176" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="3 4"/>
+              <!-- Western India Landmass -->
+              <path d="M96 0H393V432H174L154 374L134 328L128 296L92 288L68 258L98 228L66 206L42 178L78 136L108 74L96 0Z" fill="url(#mLand)" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.1"/>
+              <!-- Topographic Elevation Contours -->
+              <ellipse cx="174" cy="140" rx="76" ry="44" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
+              <ellipse cx="174" cy="140" rx="48" ry="26" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+              <ellipse cx="276" cy="276" rx="84" ry="64" stroke="currentColor" stroke-opacity="0.075" stroke-width="1"/>
+              <ellipse cx="276" cy="276" rx="52" ry="38" stroke="currentColor" stroke-opacity="0.055" stroke-width="1"/>
+              <!-- State Borders -->
+              <path d="M88 188L216 196L320 176M116 266L248 256L364 282" stroke="currentColor" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 4"/>
+              <!-- Secondary Connecting Trunk Branches -->
+              <path d="M216 170L158 134M164 248L122 216M166 340L212 374" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.3" stroke-dasharray="2 3"/>
+              <!-- Active Corridor Outer Glow -->
+              <path d="M254 94 C244 128, 228 148, 216 170 C198 202, 176 220, 164 248 C156 270, 162 304, 166 340" stroke="#7CC0FF" stroke-opacity="0.3" stroke-width="11" stroke-linecap="round"/>
+              <!-- Remaining Dashed Corridor -->
+              <path id="activeRoutePath" d="M254 94 C244 128, 228 148, 216 170 C198 202, 176 220, 164 248 C156 270, 162 304, 166 340" stroke="currentColor" stroke-opacity="0.52" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>
+              <!-- Completed Solid Corridor -->
+              <path d="M254 94 C244 128, 228 148, 216 170 C204 190, 193 204, 184 216" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+
+              <!-- Clickable Junction Nodes -->
+              <g class="map-junc" data-junc="NDLS"><circle cx="254" cy="94" r="11" fill="transparent"/><circle cx="254" cy="94" r="5.5" fill="#141518" stroke="#FFFFFF" stroke-width="2.2"/></g>
+              <g class="map-junc" data-junc="MTJ"><circle cx="238" cy="130" r="10" fill="transparent"/><circle cx="238" cy="130" r="3" fill="#FFFFFF" fill-opacity="0.88"/></g>
+              <g class="map-junc" data-junc="KOTA"><circle cx="216" cy="170" r="11" fill="transparent"/><circle cx="216" cy="170" r="4" fill="#FFFFFF" stroke="#141518" stroke-width="1.3"/></g>
+              <g class="map-junc" data-junc="RTM"><circle cx="195" cy="202" r="10" fill="transparent"/><circle cx="195" cy="202" r="3.2" fill="#FFFFFF" fill-opacity="0.9"/></g>
+              <g class="map-junc" data-junc="BRC"><circle cx="164" cy="248" r="12" fill="transparent"/><circle cx="164" cy="248" r="4.5" fill="#1E8E5A" stroke="#FFFFFF" stroke-width="1.8"/></g>
+              <g class="map-junc" data-junc="ST"><circle cx="161" cy="296" r="10" fill="transparent"/><circle cx="161" cy="296" r="3.2" fill="#FFFFFF" fill-opacity="0.7"/></g>
+              <g class="map-junc" data-junc="MMCT"><circle cx="166" cy="340" r="11" fill="transparent"/><circle cx="166" cy="340" r="5.5" fill="#141518" stroke="#FFFFFF" stroke-width="2.2"/></g>
+
+              <!-- Live Animated Train Marker -->
+              <g id="liveTrainMarker" transform="translate(184, 216)">
+                <circle r="15" fill="#FFFFFF" fill-opacity="0.2" class="radar-ping"/>
+                <circle r="9" fill="#141518" stroke="#FFFFFF" stroke-width="2.2"/>
+                <circle r="3" fill="#34D399"/>
+              </g>
+            </svg>
+
+            <!-- Cartographic Region & Junction Labels -->
+            <span class="map-region" style="left:118px; top:126px;">RAJASTHAN</span>
+            <span class="map-region" style="left:54px; top:222px;">GUJARAT</span>
+            <span class="map-region" style="left:238px; top:302px;">MAHARASHTRA</span>
+            <span class="map-city" style="left:246px; top:124px;">Mathura</span>
+            <span class="map-city" style="left:226px; top:163px;">Kota · 465 km</span>
+            <span class="map-city" style="left:204px; top:195px;">Ratlam</span>
+            <span class="map-city" style="left:171px; top:290px;">Surat · 1,121 km</span>
+
+            <button class="glass-station-tag" data-junc="NDLS" style="left:266px; top:82px;"><b>NDLS</b> <span>16:55</span></button>
+            <button class="glass-station-tag" data-junc="BRC" style="left:60px; top:236px;"><b>BRC</b> <span>Next · 26m</span></button>
+            <button class="glass-station-tag" data-junc="MMCT" style="left:178px; top:328px;"><b>MMCT</b> <span>08:29</span></button>
+
+            <!-- Top-left Live GPS Capsule -->
+            <button class="live-glass-pill" id="inboundRakeBtn">
+              <span class="live-dot"></span>
+              <span id="liveHudHeadline">On time · 42 km to Vadodara</span>
+            </button>
+
+            <!-- Bottom-left Cartographic Telemetry HUD -->
+            <div class="map-hud-bar" id="mapHudBar">
+              <strong id="hudSpeed">118 km/h</strong>
+              <span class="hud-sep">·</span>
+              <span id="hudDist">642 km left</span>
+              <span class="hud-sep">·</span>
+              <em id="hudEta">ETA 08:29</em>
+            </div>
+
+            <!-- Top-right Minimal Stacked Map Controls (Theme Switcher + Expand) -->
+            <div class="map-controls">
+              <button class="mc-btn" id="cycleMapStyleBtn" title="Switch Map Style (Topo / Midnight / Paper)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3L3 8L12 13L21 8L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 13L12 18L21 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="mc-div"></div>
+              <button class="mc-btn" id="expandSheetBtn" title="Toggle Map Focus">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 4H20V9M9 20H4V15M20 4L14 10M4 20L10 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Detailed Minimal Bottom Sheet -->
+          <div class="minimal-sheet">
+            <div class="sheet-handle-bar" id="sheetHandleBar"><span></span></div>
+
+            <div class="ms-header">
+              <div>
+                <h3>Tejas Rajdhani · 12952</h3>
+                <p>Sun, 14 Jun · LHB Smart Rake · WAP-7</p>
+              </div>
+              <span class="soft-pill">PF 16</span>
+            </div>
+
+            <!-- Horizontal Journey Strip -->
+            <div class="jc-times map-strip">
+              <div class="jc-col">
+                <span class="jc-city">New Delhi · NDLS</span>
+                <strong class="jc-clock">16:55</strong>
+                <span class="jc-pf txt-sage">Departed on time</span>
+              </div>
+              <div class="jc-mid">
+                <span class="jc-dur">15h 40m</span>
+                <div class="jc-track progress">
+                  <span class="trk-dot solid"></span>
+                  <span class="trk-done"></span>
+                  <span class="trk-live-pin"></span>
+                  <span class="trk-dash"></span>
+                  <span class="trk-dot hollow"></span>
+                </div>
+                <span class="jc-dur">1,384 km</span>
+              </div>
+              <div class="jc-col right">
+                <span class="jc-city">Mumbai · MMCT</span>
+                <strong class="jc-clock">08:29</strong>
+                <span class="jc-pf">Est. 6m early · PF 4</span>
+              </div>
+            </div>
+
+            <div class="hairline"></div>
+
+            <!-- 4-Column Quiet Telemetry Strip -->
+            <div class="telemetry-strip">
+              <div class="ts-cell"><span>SPEED</span><strong>118 km/h</strong></div>
+              <div class="ts-cell"><span>NEXT STOP</span><strong>BRC · 26m</strong></div>
+              <div class="ts-cell"><span>COACH</span><strong id="stripCoachVal">B4 · 7th</strong></div>
+              <button class="ts-cell btn" id="copyPnrBtn"><span>PNR</span><strong>482-9104</strong></button>
+            </div>
+
+            <!-- Interactive Coach Composition Bar -->
+            <div class="coach-bar-card">
+              <div class="cb-top">
+                <span id="coachPosLabel">Coach position · 7th from engine</span>
+                <strong id="coachClassLabel">3AC · Seat 32 UB</strong>
+              </div>
+              <div class="coaches-row" id="coachesRow">
+                <!-- Populated by app.js for clickable coach inspection -->
+              </div>
+            </div>
+
+            <div class="ms-actions">
+              <button class="btn-obsidian" id="liveShareBtn">Share live trip</button>
+              <button class="btn-soft" id="alertsToggleBtn">Alerts on</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             SCREEN 2: MY JOURNEYS (QUIET VANDE BHARAT HERO)
+             ================================================ -->
+        <section class="app-screen" id="screen-journeys" data-theme="light">
           <div class="journeys-topbar">
             <button class="circle-btn" id="cycleTrainBtn" title="Switch Journey">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -152,7 +311,7 @@
                 <div class="jc-top">
                   <div>
                     <h3 id="jcTitle">Vande Bharat 22225</h3>
-                    <p id="jcSub">Mumbai to Pune · 16-Car</p>
+                    <p id="jcSub">Mumbai to Pune · 16-Car · 192 km</p>
                   </div>
                   <button class="seat-pill-btn" id="jcSeatBtn" title="Preview Scenic Window Seat">
                     <span id="jcSeatLabel">C7-14</span>
@@ -161,7 +320,7 @@
 
                 <div class="jc-times">
                   <div class="jc-col">
-                    <span class="jc-city" id="jcFromCity">Mumbai</span>
+                    <span class="jc-city" id="jcFromCity">Mumbai CSMT</span>
                     <strong class="jc-clock" id="jcDepTime">06:10</strong>
                     <span class="jc-pf"><span id="jcFromPf">PF 14</span> · <em class="txt-sage" id="jcStatus">On time</em></span>
                   </div>
@@ -174,7 +333,7 @@
                     </div>
                   </div>
                   <div class="jc-col right">
-                    <span class="jc-city" id="jcToCity">Pune</span>
+                    <span class="jc-city" id="jcToCity">Pune Jn</span>
                     <strong class="jc-clock" id="jcArrTime">09:20</strong>
                     <span class="jc-pf" id="jcToPf">Platform 1</span>
                   </div>
@@ -188,12 +347,11 @@
                 </div>
               </div>
 
-              <!-- Ultra-Clean Journey Details -->
               <div class="details-card">
                 <button class="detail-row" id="detailBoardingBtn">
                   <span class="detail-copy">
                     <strong id="jcBoardingTitle">Boarding opens in <em class="txt-sage">12 min</em></strong>
-                    <small id="jcBoardingSub">Coach C7 · front of the train</small>
+                    <small id="jcBoardingSub">Coach C7 · 3rd from front · PF 14 north</small>
                   </span>
                   <span class="row-chev">›</span>
                 </button>
@@ -211,177 +369,102 @@
         </section>
 
         <!-- ================================================
-             SCREEN 2: QUIET LIVE RAIL PATH (DE-CLUTTERED)
-             ================================================ -->
-        <section class="app-screen" id="screen-map" data-theme="dark-top">
-          <div class="map-canvas" id="indiaMapCanvas">
-            <svg class="india-map-svg" viewBox="0 0 393 450" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="mOcean" x1="0" y1="0" x2="260" y2="450" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#192B3B"/><stop offset="1" stop-color="#243E54"/>
-                </linearGradient>
-                <linearGradient id="mLand" x1="160" y1="0" x2="350" y2="450" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#5E6852"/><stop offset="0.5" stop-color="#455643"/><stop offset="1" stop-color="#354638"/>
-                </linearGradient>
-              </defs>
-              <rect width="393" height="450" fill="url(#mOcean)"/>
-              <path d="M96 0H393V450H174L154 388L134 342L128 310L92 300L68 270L98 240L66 216L42 186L78 144L108 78L96 0Z" fill="url(#mLand)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"/>
-              <!-- Soft Glowing White-Blue Rail Corridor -->
-              <path d="M252 108 C242 142, 228 164, 216 188 C198 220, 174 238, 162 264 C154 286, 162 322, 164 358" stroke="#5AA9FF" stroke-opacity="0.34" stroke-width="11" stroke-linecap="round"/>
-              <path id="activeRoutePath" d="M252 108 C242 142, 228 164, 216 188 C198 220, 174 238, 162 264 C154 286, 162 322, 164 358" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="252" cy="108" r="5.5" fill="#141518" stroke="#FFFFFF" stroke-width="2.4"/>
-              <circle cx="216" cy="188" r="3.5" fill="#FFFFFF" fill-opacity="0.8"/>
-              <circle cx="162" cy="264" r="3.5" fill="#FFFFFF" fill-opacity="0.8"/>
-              <circle cx="164" cy="358" r="5.5" fill="#141518" stroke="#FFFFFF" stroke-width="2.4"/>
-              <!-- Live Animated Train Dot -->
-              <g id="liveTrainMarker" transform="translate(186, 230)">
-                <circle r="14" fill="#FFFFFF" fill-opacity="0.22" class="radar-ping"/>
-                <circle r="8.5" fill="#141518" stroke="#FFFFFF" stroke-width="2.2"/>
-                <circle r="2.8" fill="#FFFFFF"/>
-              </g>
-            </svg>
-
-            <span class="glass-station-tag" style="left:266px; top:94px;">NDLS</span>
-            <span class="glass-station-tag" style="left:178px; top:344px;">MMCT</span>
-
-            <button class="live-glass-pill" id="inboundRakeBtn">
-              <span class="live-dot"></span>
-              <span>Near Vadodara · 118 km/h</span>
-            </button>
-
-            <button class="map-expand-btn" id="expandSheetBtn" title="Expand Map">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 4H20V9M9 20H4V15M20 4L14 10M4 20L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </div>
-
-          <!-- Airy Minimal Detail Sheet -->
-          <div class="minimal-sheet">
-            <div class="sheet-handle-bar" id="sheetHandleBar"><span></span></div>
-
-            <div class="ms-header">
-              <div>
-                <h3>Tejas Rajdhani 12952</h3>
-                <p>Sun, 14 Jun · Departs in 1h 24m</p>
-              </div>
-              <span class="soft-pill">Platform 16</span>
-            </div>
-
-            <!-- Spacious Horizontal Time Strip (Zero Text Bomb!) -->
-            <div class="jc-times map-strip">
-              <div class="jc-col">
-                <span class="jc-city">New Delhi</span>
-                <strong class="jc-clock lg">16:55</strong>
-                <span class="jc-pf txt-sage">NDLS · On time</span>
-              </div>
-              <div class="jc-mid">
-                <span class="jc-dur">15h 40m</span>
-                <div class="jc-track">
-                  <span class="trk-dot hollow"></span>
-                  <span class="trk-dash"></span>
-                  <span class="trk-dot solid"></span>
-                </div>
-                <span class="jc-dur">1,384 km</span>
-              </div>
-              <div class="jc-col right">
-                <span class="jc-city">Mumbai Ctrl</span>
-                <strong class="jc-clock lg">08:35</strong>
-                <span class="jc-pf">MMCT · PF 4</span>
-              </div>
-            </div>
-
-            <div class="hairline"></div>
-
-            <!-- Quiet Monochrome 2-Up Tiles -->
-            <div class="two-up-grid">
-              <button class="soft-tile" id="copyPnrBtn">
-                <span>PNR</span>
-                <strong>482-9104827</strong>
-                <small>Confirmed</small>
-              </button>
-              <button class="soft-tile" id="mapWindowSeatBtn">
-                <span>Seat</span>
-                <strong>Coach B4 · 32</strong>
-                <small>3AC · Window</small>
-              </button>
-            </div>
-
-            <!-- Single Obsidian Primary + Soft Neutral Secondary -->
-            <div class="ms-actions">
-              <button class="btn-obsidian" id="liveShareBtn">Share live trip</button>
-              <button class="btn-soft" id="alertsToggleBtn">Alerts on</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================================================
-             SCREEN 3: QUIET TRIP TELEMETRY & LIVE ROUTE
+             SCREEN 3: DETAILED TELEMETRY, 5-STOP ROUTE & CONDITIONS
              ================================================ -->
         <section class="app-screen" id="screen-telemetry" data-theme="light">
           <div class="screen-scroll minimal-page-scroll">
             <div class="page-head">
               <div>
                 <h2>Trip Telemetry</h2>
-                <p>12952 Tejas Rajdhani · NDLS → MMCT</p>
+                <p>12952 Tejas Rajdhani · 1,384 km corridor</p>
               </div>
               <button class="close-x" data-goto="map">×</button>
             </div>
 
-            <!-- Quiet Arrival Reliability Card -->
             <div class="soft-card">
-              <span class="card-eyebrow">Arrival reliability</span>
-              <div class="big-stat-row">
-                <strong>81%</strong>
-                <span>on time or early · last 60 days</span>
+              <div class="fc-head-row">
+                <div>
+                  <span class="card-eyebrow">Arrival reliability · 60 days</span>
+                  <strong class="big-stat-inline">81% on time</strong>
+                </div>
+                <div class="fc-head-right">
+                  <strong>Avg delay 14m</strong>
+                  <span>58 runs observed</span>
+                </div>
               </div>
 
               <div class="fc-bars">
-                <div class="fc-row"><span>On time</span><div class="fc-track"><div class="fc-fill sage" style="--w:81%;"></div></div><b>81%</b></div>
-                <div class="fc-row"><span>15m late</span><div class="fc-track"><div class="fc-fill slate" style="--w:11%;"></div></div><b>11%</b></div>
-                <div class="fc-row"><span>30m+ late</span><div class="fc-track"><div class="fc-fill mist" style="--w:8%;"></div></div><b>8%</b></div>
-                <div class="fc-row"><span>Canceled</span><div class="fc-track"><div class="fc-fill mist" style="--w:0%;"></div></div><b>0%</b></div>
+                <div class="fc-row"><span>Early</span><div class="fc-track"><div class="fc-fill sage" style="--w:76%;"></div></div><b>38%</b></div>
+                <div class="fc-row"><span>On time</span><div class="fc-track"><div class="fc-fill sage-soft" style="--w:86%;"></div></div><b>43%</b></div>
+                <div class="fc-row"><span>15–30m late</span><div class="fc-track"><div class="fc-fill slate" style="--w:32%;"></div></div><b>16%</b></div>
+                <div class="fc-row"><span>45m+ late</span><div class="fc-track"><div class="fc-fill mist" style="--w:6%;"></div></div><b>3%</b></div>
               </div>
             </div>
 
-            <!-- Airy 3-Milestone Live Route Card -->
+            <!-- Detailed 5-Stop Live Route -->
             <div class="soft-card">
               <div class="card-top-row">
-                <h4>Live route</h4>
-                <span class="txt-sage sm">118 km/h</span>
+                <h4>Live route · 5 key halts</h4>
+                <span class="txt-sage sm">118 km/h GPS</span>
               </div>
 
               <div class="quiet-timeline">
                 <div class="qt-item done">
                   <span class="qt-dot"></span>
-                  <div class="qt-main"><strong>New Delhi · NDLS</strong><small>Departed · PF 16</small></div>
+                  <div class="qt-main"><strong>New Delhi · NDLS</strong><small>0 km · PF 16 · Departed</small></div>
                   <span class="qt-time">16:55</span>
+                </div>
+                <div class="qt-item done">
+                  <span class="qt-dot"></span>
+                  <div class="qt-main"><strong>Kota Junction · KOTA</strong><small>465 km · PF 1 · 5m halt · 4m early</small></div>
+                  <span class="qt-time">21:41</span>
+                </div>
+                <div class="qt-item done">
+                  <span class="qt-dot"></span>
+                  <div class="qt-main"><strong>Ratlam Junction · RTM</strong><small>731 km · PF 4 · 2m halt · On time</small></div>
+                  <span class="qt-time">00:46</span>
                 </div>
                 <div class="qt-item active">
                   <span class="qt-dot"></span>
-                  <div class="qt-main"><strong>Vadodara · BRC</strong><small class="txt-sage">Next stop · 42 km away</small></div>
+                  <div class="qt-main"><strong>Vadodara · BRC</strong><small class="txt-sage">992 km · PF 2 · Next stop (42 km)</small></div>
                   <span class="qt-time active">03:12</span>
                 </div>
                 <div class="qt-item">
                   <span class="qt-dot"></span>
-                  <div class="qt-main"><strong>Mumbai Central · MMCT</strong><small>Est. 6m early · PF 4</small></div>
+                  <div class="qt-main"><strong>Mumbai Central · MMCT</strong><small>1,384 km · PF 4 · Est. 6m early</small></div>
                   <span class="qt-time">08:29</span>
                 </div>
+              </div>
+            </div>
+
+            <!-- Quiet 2-Up Good to Know Strip -->
+            <div class="two-up-grid">
+              <div class="soft-card compact">
+                <span class="card-eyebrow">Mumbai arrival</span>
+                <strong class="gtk-val">28°C · Clear</strong>
+                <small class="gtk-sub">Coastal breeze</small>
+              </div>
+              <div class="soft-card compact">
+                <span class="card-eyebrow">Onboard dining</span>
+                <strong class="gtk-val">Pantry active</strong>
+                <small class="gtk-sub">Dinner 19:30 · Tea 06:30</small>
               </div>
             </div>
           </div>
         </section>
 
         <!-- ================================================
-             SCREEN 4: BOOK A TRAIN (SOFT MONOCHROME)
+             SCREEN 4: BOOK A TRAIN (DETAILED MINIMAL)
              ================================================ -->
         <section class="app-screen" id="screen-book" data-theme="light">
           <div class="book-page">
             <div class="page-head">
               <h2>Book a Train</h2>
-              <button class="quota-pill" id="toggleQuotaBtn">General</button>
+              <button class="quota-pill" id="toggleQuotaBtn">General · IRCTC</button>
             </div>
 
             <button class="route-strip" id="swapRouteBtn">
-              <strong id="routeStripLabel">NDLS &nbsp;→&nbsp; MMCT</strong>
+              <strong id="routeStripLabel">NDLS &nbsp;→&nbsp; MMCT &nbsp;·&nbsp; 1,384 km</strong>
               <span>Sun, 14 Jun</span>
             </button>
 
@@ -391,8 +474,8 @@
 
             <div class="checkout-card">
               <div class="co-top">
-                <span>Berth preference</span>
-                <strong id="qbSummary">Coach B4 · 3AC</strong>
+                <span id="qbSummary">Berth &amp; Coach · B4 (7th)</span>
+                <button class="co-window-link" id="qbWindowBtn">Window side available</button>
               </div>
               <div class="berth-pills" id="berthPills">
                 <button class="b-pill" data-berth="Lower">Lower</button>
@@ -407,13 +490,13 @@
 
         <!-- Floating Frosted Bottom Pill Nav -->
         <nav class="floating-nav" id="floatingNav">
-          <button class="fnav-btn active" data-screen="journeys">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 15C4 11 8 7 14 7H20V15H4Z" fill="currentColor"/><path d="M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span>Journeys</span>
-          </button>
-          <button class="fnav-btn" data-screen="map">
+          <button class="fnav-btn active" data-screen="map">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M9 4L3 6.5V20L9 17.5L15 20L21 17.5V4L15 6.5L9 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
             <span>Map</span>
+          </button>
+          <button class="fnav-btn" data-screen="journeys">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 15C4 11 8 7 14 7H20V15H4Z" fill="currentColor"/><path d="M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Journeys</span>
           </button>
           <button class="fnav-btn" data-screen="telemetry">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 19V13M10 19V7M16 19V11M22 19V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -485,19 +568,19 @@
             <div class="tm-head">
               <div>
                 <span class="tm-tag">CONFIRMED E-TICKET</span>
-                <h3 id="tmTrainTitle">Vande Bharat 22225</h3>
+                <h3 id="tmTrainTitle">Tejas Rajdhani 12952</h3>
               </div>
               <button class="close-x" id="closeTicketModalBtn">×</button>
             </div>
             <div class="tm-route-row">
-              <div><strong id="tmFromCode">CSMT</strong><small id="tmFromTime">06:10 · PF 14</small></div>
+              <div><strong id="tmFromCode">NDLS</strong><small id="tmFromTime">16:55 · PF 16</small></div>
               <span class="tm-arrow">→</span>
-              <div class="right"><strong id="tmToCode">PUNE</strong><small id="tmToTime">09:20 · PF 1</small></div>
+              <div class="right"><strong id="tmToCode">MMCT</strong><small id="tmToTime">08:29 · PF 4</small></div>
             </div>
             <div class="tm-grid">
               <div><span>PNR</span><strong id="tmPnr">482-9104827</strong></div>
-              <div><span>SEAT</span><strong id="tmSeat">C7 · 14 (W)</strong></div>
-              <div><span>CLASS</span><strong id="tmClass">Exec. Chair</strong></div>
+              <div><span>SEAT</span><strong id="tmSeat">B4 · 32 (UB)</strong></div>
+              <div><span>CLASS</span><strong id="tmClass">3AC Tier</strong></div>
               <div><span>STATUS</span><strong class="txt-sage">Confirmed</strong></div>
             </div>
             <div class="tm-tear"></div>

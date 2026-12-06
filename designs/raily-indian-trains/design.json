@@ -1,16 +1,16 @@
 {
   "name": "Raily — Indian Railways Live Tracker & Booking",
   "slug": "raily-indian-trains",
-  "figmaUrl": "https://www.figma.com/design/arpHdDAa2YJwejqLYPLbEL/Untitled?node-id=1016-120",
+  "figmaUrl": "https://www.figma.com/design/arpHdDAa2YJwejqLYPLbEL/Untitled?node-id=1019-120",
   "fileKey": "arpHdDAa2YJwejqLYPLbEL",
-  "nodeId": "1016:120",
+  "nodeId": "1019:120",
   "stack": "HTML/CSS/JS",
   "references": [
     "https://appshots.design/apps/fastest-alerts-flight-status-app-shot-flighty/",
     "https://uiland.design/screens/flighty/screens/9e854914-f56e-488e-9a8d-3961c875e31f",
     "https://x.com/rehanxahmed/status/2108153244908482987"
   ],
-  "currentVersion": 2,
+  "currentVersion": 3,
   "versions": [
     {
       "version": 1,
@@ -23,6 +23,12 @@
       "tag": "raily-indian-trains/v2",
       "date": "2026-12-07",
       "summary": "Soft minimal, space-oriented redesign: de-cluttered text density, calm monochrome palette with a single muted sage live accent, airy horizontal time strips, quiet 81% arrival reliability bars, and a side-by-side v2 copy in Figma"
+    },
+    {
+      "version": 3,
+      "tag": "raily-indian-trains/v3",
+      "date": "2026-12-07",
+      "summary": "Detailed minimal edition: topographic India corridor map with elevation contours, clickable junctions, speed/distance HUD, 3 map styles, 4-column quiet telemetry strip, interactive coach composition bar, 5-stop km timeline, and v3 copy in Figma"
     }
   ]
 }
