@@ -1,5 +1,16 @@
 {
   "repository": "https://github.com/zlessiso-zless/design-to-code",
   "version": 1,
-  "designs": []
+  "designs": [
+    {
+      "name": "Raily — Indian Railways Live Tracker & Booking",
+      "slug": "raily-indian-trains",
+      "folder": "designs/raily-indian-trains",
+      "stack": "HTML/CSS/JS",
+      "figmaUrl": "https://www.figma.com/design/arpHdDAa2YJwejqLYPLbEL/Untitled?node-id=0-1",
+      "latestVersion": 1,
+      "latestTag": "raily-indian-trains/v1",
+      "updatedAt": "2026-12-06"
+    }
+  ]
 }
